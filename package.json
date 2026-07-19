@@ -1,0 +1,21 @@
+{
+  "name": "advance-payout-system",
+  "version": "1.0.0",
+  "description": "Advance Payout System - Low Level Design Assignment",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "test": "node tests/payout.test.js"
+  },
+  "keywords": [
+    "LLD",
+    "NodeJS",
+    "OOP"
+  ],
+  "author": "Aashi Garg",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.6.1"
+  }
+}
