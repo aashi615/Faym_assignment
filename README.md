@@ -4,8 +4,6 @@
 
 ![Node.js](https://img.shields.io/badge/Node.js-22.x-339933?logo=node.js&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)
-![Jest](https://img.shields.io/badge/Tested%20With-Jest-C21325?logo=jest&logoColor=white)
-![Backend](https://img.shields.io/badge/Backend-Assignment-blue)
 ![Status](https://img.shields.io/badge/Status-Completed-success)
 
 </p>
