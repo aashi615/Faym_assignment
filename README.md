@@ -290,6 +290,7 @@ The application includes dedicated custom exceptions for common failure scenario
 **Aashi Garg**
 
 Backend Engineering Assignment for **Faym**
+<img width="489" height="896" alt="activity uml" src="https://github.com/user-attachments/assets/3dbafab7-107d-45b1-a415-f89cb7fee286" />
+<img width="545" height="648" alt="sequence_uml" src="https://github.com/user-attachments/assets/599e70d8-8d7d-43ce-8117-f81a7389cab8" />
+<img width="453" height="896" alt="uml diagram" src="https://github.com/user-attachments/assets/08e9af1d-7348-4fb2-8235-01795cf97f90" />
 
----
-⭐ If you found this project useful, consider giving it a star!
