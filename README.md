@@ -1,42 +1,57 @@
 # 🚀 Advance Payout System
 
-A modular **Node.js backend application** that enables users to request advance payouts against completed sales while ensuring balance validation, transaction tracking, and robust error handling. This project was developed as part of the **Faym Backend Engineering Assignment**.
+<p align="center">
+
+![Node.js](https://img.shields.io/badge/Node.js-22.x-339933?logo=node.js&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)
+![Jest](https://img.shields.io/badge/Tested%20With-Jest-C21325?logo=jest&logoColor=white)
+![Backend](https://img.shields.io/badge/Backend-Assignment-blue)
+![Status](https://img.shields.io/badge/Status-Completed-success)
+
+</p>
+
+A modular **Node.js backend application** that enables users to request **advance payouts** against completed sales while ensuring payout eligibility, balance validation, transaction tracking, and robust error handling.
+
+Developed as part of the **Faym Backend Engineering Assignment**, the project demonstrates clean architecture, modular design, validation, and unit testing.
 
 ---
 
-## 📖 Overview
+# 📖 Overview
 
-The Advance Payout System simulates a backend service where sellers can withdraw funds based on their completed sales. It validates payout eligibility, tracks withdrawals, and maintains user balances using a clean service-oriented architecture.
+The Advance Payout System simulates a backend service where sellers can withdraw funds based on completed sales.
+
+The application validates payout eligibility, calculates available balance, stores withdrawal transactions, and throws descriptive exceptions whenever business rules are violated.
 
 ---
 
-## ✨ Features
+# ✨ Features
 
 - ✅ User Management
-- ✅ Sales Tracking
+- ✅ Sales Management
 - ✅ Advance Payout Processing
-- ✅ Withdrawal History
+- ✅ Withdrawal Tracking
 - ✅ Available Balance Calculation
+- ✅ Modular Service Layer
+- ✅ Centralized Validation
 - ✅ Custom Error Handling
-- ✅ Modular Codebase
-- ✅ Unit Testing with Jest
+- ✅ Unit Testing using Jest
 
 ---
 
-## 🛠 Tech Stack
+# 🛠 Tech Stack
 
 | Technology | Purpose |
 |------------|---------|
 | Node.js | Runtime Environment |
-| JavaScript (ES6+) | Application Logic |
+| JavaScript (ES6) | Business Logic |
 | Jest | Unit Testing |
-| UUID | Unique Identifier Generation |
+| UUID | Unique ID Generation |
 
 ---
 
 # 📂 Project Structure
 
-```
+```text
 advance_payout/
 │
 ├── src/
@@ -76,23 +91,40 @@ advance_payout/
 
 ---
 
-# 🏗 Architecture
+# 🏛 Low-Level Design (LLD)
+
+The project follows a **layered architecture**, where each layer has a clearly defined responsibility.
+
+| Layer | Responsibility |
+|--------|----------------|
+| Application | Coordinates requests |
+| Service Layer | Business logic |
+| Models | Domain entities |
+| Validation | Input & business rule validation |
+| Storage | In-memory persistence |
+| Errors | Custom exception handling |
+
+This separation of concerns makes the application maintainable, scalable, and easy to test.
+
+---
+
+# 🏗 System Architecture
 
 ```mermaid
 flowchart LR
 
-A[Client] --> B[Application]
+Client --> App
 
-B --> C[Payout Service]
-B --> D[Withdrawal Service]
+App --> PayoutService
+App --> WithdrawalService
 
-C --> E[Validator]
-D --> E
+PayoutService --> Validator
+WithdrawalService --> Validator
 
-C --> F[(Database)]
-D --> F
+PayoutService --> Database
+WithdrawalService --> Database
 
-E --> G[Custom Errors]
+Validator --> Errors
 ```
 
 ---
@@ -106,99 +138,132 @@ A[Withdrawal Request]
 
 A --> B{User Exists?}
 
-B -->|No| C[Throw Validation Error]
+B -- No --> C[Validation Error]
 
-B -->|Yes| D[Calculate Available Balance]
+B -- Yes --> D[Calculate Available Balance]
 
-D --> E{Sufficient Balance?}
+D --> E{Enough Balance?}
 
-E -->|No| F[Throw Insufficient Balance Error]
+E -- No --> F[Insufficient Balance Error]
 
-E -->|Yes| G[Create Withdrawal]
+E -- Yes --> G[Create Withdrawal]
 
-G --> H[Update Database]
+G --> H[Persist Transaction]
 
 H --> I[Return Success]
 ```
 
 ---
 
-# 📊 Data Model
+# 📐 UML Diagrams
 
-```mermaid
-classDiagram
+## 📌 Class Diagram
 
-class User{
-+id
-+name
-+availableBalance
-}
+Illustrates the relationship between the domain models and services.
 
-class Sale{
-+id
-+userId
-+amount
-+status
-}
-
-class Withdrawal{
-+id
-+userId
-+amount
-+status
-}
-
-User "1" --> "*" Sale
-User "1" --> "*" Withdrawal
-```
+<p align="center">
+<img src="https://github.com/user-attachments/assets/08e9af1d-7348-4fb2-8235-01795cf97f90" width="650">
+</p>
 
 ---
 
-# 🔁 Request Flow
+## 📌 Activity Diagram
 
-```mermaid
-sequenceDiagram
+Represents the complete advance payout workflow.
 
-participant Client
-participant App
-participant PayoutService
-participant Validator
-participant Database
+<p align="center">
+<img src="https://github.com/user-attachments/assets/3dbafab7-107d-45b1-a415-f89cb7fee286" width="450">
+</p>
 
-Client->>App: Request Advance Payout
+---
 
-App->>PayoutService: Process Request
+## 📌 Sequence Diagram
 
-PayoutService->>Validator: Validate User & Balance
+Shows the interaction between different application components during payout processing.
 
-Validator-->>PayoutService: Validation Successful
+<p align="center">
+<img src="https://github.com/user-attachments/assets/599e70d8-8d7d-43ce-8117-f81a7389cab8" width="650">
+</p>
 
-PayoutService->>Database: Save Withdrawal
+---
 
-Database-->>PayoutService: Withdrawal Created
+# 🧩 Component Responsibilities
 
-PayoutService-->>App: Success
+## Application
 
-App-->>Client: Withdrawal Approved
-```
+- Receives requests
+- Coordinates workflow
+- Invokes service layer
+
+---
+
+## Payout Service
+
+Responsible for:
+
+- Calculating available balance
+- Validating payout eligibility
+- Creating advance payouts
+
+---
+
+## Withdrawal Service
+
+Responsible for:
+
+- Recording withdrawals
+- Retrieving withdrawal history
+
+---
+
+## Validator
+
+Centralized validation of:
+
+- Users
+- Sales
+- Withdrawal Amount
+- Business Rules
+
+---
+
+## Database
+
+Acts as an **in-memory storage layer** containing:
+
+- Users
+- Sales
+- Withdrawals
+
+---
+
+## Error Layer
+
+Provides custom exceptions for:
+
+- ValidationError
+- UserNotFoundError
+- SaleNotFoundError
+- WithdrawalNotFoundError
+- InsufficientBalanceError
 
 ---
 
 # ⚙ Installation
 
-Clone the repository:
+Clone the repository
 
 ```bash
 git clone https://github.com/<your-username>/Faym_assignment.git
 ```
 
-Navigate into the project:
+Navigate to the project
 
 ```bash
 cd Faym_assignment
 ```
 
-Install dependencies:
+Install dependencies
 
 ```bash
 npm install
@@ -208,8 +273,16 @@ npm install
 
 # ▶ Running the Project
 
+If `package.json` contains a start script:
+
 ```bash
 npm start
+```
+
+Otherwise:
+
+```bash
+node src/app.js
 ```
 
 ---
@@ -224,64 +297,77 @@ npm test
 
 # 📌 Business Rules
 
-- Users must exist before requesting a payout.
-- Withdrawal amount cannot exceed the available balance.
-- Only completed/eligible sales contribute to the payout balance.
-- Every withdrawal request is validated before processing.
-- All invalid operations throw descriptive custom errors.
+- Users must exist before requesting payouts.
+- Withdrawal amount cannot exceed available balance.
+- Only eligible sales contribute towards payout.
+- Every withdrawal is validated before processing.
+- Invalid operations throw descriptive exceptions.
 
 ---
 
 # ⚠ Error Handling
 
-The application includes dedicated custom exceptions for common failure scenarios.
-
-| Error | Description |
-|--------|-------------|
-| ValidationError | Invalid request or input |
+| Exception | Description |
+|-----------|-------------|
+| ValidationError | Invalid request |
 | UserNotFoundError | User does not exist |
-| SaleNotFoundError | Sale record not found |
-| WithdrawalNotFoundError | Withdrawal record not found |
-| InsufficientBalanceError | Requested payout exceeds available balance |
+| SaleNotFoundError | Sale record missing |
+| WithdrawalNotFoundError | Withdrawal record missing |
+| InsufficientBalanceError | Balance is insufficient |
 
 ---
 
-# 📈 Example Workflow
+# 📈 Example Flow
 
-1. Register or create a user.
-2. Record completed sales.
-3. Calculate available payout balance.
-4. Submit a withdrawal request.
-5. Validate payout eligibility.
-6. Store withdrawal details.
-7. Return success response.
+```text
+Create User
+      │
+      ▼
+Record Sales
+      │
+      ▼
+Calculate Balance
+      │
+      ▼
+Request Withdrawal
+      │
+      ▼
+Validate Request
+      │
+      ▼
+Store Withdrawal
+      │
+      ▼
+Return Success
+```
 
 ---
 
 # 💡 Design Principles
 
-- Clean and modular architecture
-- Separation of concerns
-- Service-based business logic
-- Reusable validation layer
-- Centralized constants
-- Custom exception handling
-- Easily extensible for REST APIs and databases
+- Layered Architecture
+- Separation of Concerns
+- Single Responsibility Principle
+- Modular Service Layer
+- Reusable Validation Utilities
+- Custom Exception Handling
+- Easily Extendable Architecture
+- Maintainable Code Structure
 
 ---
 
 # 🔮 Future Enhancements
 
-- REST API using Express.js
-- PostgreSQL or MongoDB integration
+- REST APIs using Express.js
+- PostgreSQL / MongoDB Integration
 - JWT Authentication
-- Docker support
-- Swagger/OpenAPI documentation
+- Docker Support
+- Swagger API Documentation
 - Role-Based Access Control (RBAC)
-- Transaction history APIs
-- CI/CD pipeline
-- Persistent database storage
-- Logging & Monitoring
+- Transaction History APIs
+- Audit Logging
+- CI/CD Pipeline
+- Persistent Database Storage
 
 ---
 
@@ -290,7 +376,9 @@ The application includes dedicated custom exceptions for common failure scenario
 **Aashi Garg**
 
 Backend Engineering Assignment for **Faym**
-<img width="489" height="896" alt="activity uml" src="https://github.com/user-attachments/assets/3dbafab7-107d-45b1-a415-f89cb7fee286" />
-<img width="545" height="648" alt="sequence_uml" src="https://github.com/user-attachments/assets/599e70d8-8d7d-43ce-8117-f81a7389cab8" />
-<img width="453" height="896" alt="uml diagram" src="https://github.com/user-attachments/assets/08e9af1d-7348-4fb2-8235-01795cf97f90" />
 
+---
+
+<p align="center">
+⭐ If you found this project helpful, consider giving it a star.
+</p>
